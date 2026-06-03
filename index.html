@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERDE • Agro Magazine</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap');
+    
+    :root {
+      --primary: 21 128 61;
+    }
+    
+    .hero-bg {
+      background-image: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=2070');
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .magazine-font {
+      font-family: 'Playfair Display', serif;
+    }
+    
+    .card-hover {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+    }
+    
+    .nav-link {
+      position: relative;
+    }
+    
+    .nav-link:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -2px;
+      left: 0;
+      background-color: rgb(21 128 61);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover:after {
+      width: 100%;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans">
+  <!-- HEADER -->
+  <header class="bg-white border-b sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto">
+      <!-- Top bar -->
+      <div class="bg-emerald-700 text-white py-2 text-sm">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+          <div class="flex items-center gap-4">
+            <span class="flex items-center gap-1">
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Brasil • 03 de Junho de 2026</span>
+            </span>
+            <span class="hidden md:inline">•</span>
+            <span class="hidden md:flex items-center gap-1">
+              <i class="fa-solid fa-temperature-half"></i>
+              <span>24°C • São Paulo</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-6 text-xs uppercase tracking-wider">
+            <a href="#" class="hover:text-emerald-200 transition">Assine</a>
+            <a href="#" class="hover:text-emerald-200 transition">Newsletter</a>
+            <button onclick="toggleDarkMode()" class="hover:text-emerald-200 transition">
+              <i class="fa-solid fa-moon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Nav -->
+      <nav class="px-6 py-5">
+        <div class="flex justify-between items-center">
+          <!-- Logo -->
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-emerald-600 rounded-2xl flex items-center justify-center text-white text-2xl font-bold">V</div>
+            <div>
+              <span class="text-3xl font-bold tracking-tighter magazine-font text-emerald-900">VERDE</span>
+              <p class="text-xs text-gray-500 -mt-1">AGRO MAGAZINE</p>
+            </div>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+            <a href="#" class="nav-link text-emerald-800">Início</a>
+            <a href="#" class="nav-link text-gray-700 hover:text-emerald-700">Pecuária</a>
+            <a href="#" class="nav-link text-gray-700 hover:text-emerald-700">Sustentabilidade</a>
+            <a href="#" class="nav-link text-gray-700 hover:text-emerald-700">Tecnologia</a>
+            <a href="#" class="nav-link text-gray-700 hover:text-emerald-700">Mercado</a>
+            <a href="#" class="nav-link text-gray-700 hover:text-emerald-700">Opinião</a>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="relative w-80 hidden lg:block">
+              <input type="text" id="searchInput" 
+                     class="w-full bg-gray-100 border border-transparent focus:border-emerald-300 rounded-full py-3 px-5 pl-12 text-sm focus:outline-none"
+                     placeholder="Buscar no Verde...">
+              <i class="fa-solid fa-magnifying-glass absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            </div>
+            
+            <button onclick="toggleSearch()" 
+                    class="lg:hidden w-11 h-11 flex items-center justify-center text-gray-600 hover:text-emerald-700">
+              <i class="fa-solid fa-magnifying-glass text-xl"></i>
+            </button>
+            
+            <button class="bg-emerald-700 text-white px-6 py-3 rounded-2xl text-sm font-semibold hover:bg-emerald-800 transition flex items-center gap-2">
+              <i class="fa-solid fa-plus"></i>
+              <span class="hidden sm:inline">Enviar Pauta</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero-bg h-screen min-h-[640px] flex items-center text-white relative">
+    <div class="max-w-7xl mx-auto px-6 pt-20">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md text-xs uppercase tracking-widest px-4 py-2 rounded-3xl mb-6">
+          <span class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
+          PECUÁRIA SUSTENTÁVEL
+        </div>
+        
+        <h1 class="text-6xl md:text-7xl leading-none font-bold magazine-font mb-6">
+          Manejo Sustentável de Pastagens: o futuro da pecuária brasileira
+        </h1>
+        
+        <p class="text-xl text-gray-200 mb-8">
+          Como o Pastoreio Racional Voisin e a integração lavoura-pecuária-floresta estão transformando áreas degradadas em pastagens produtivas e ecológicas.
+        </p>
+        
+        <div class="flex items-center gap-6">
+          <button onclick="readArticle()" 
+                  class="bg-white text-emerald-900 px-8 py-4 rounded-2xl font-semibold flex items-center gap-3 hover:bg-emerald-100 transition">
+            Ler Matéria Completa
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+          
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-white rounded-full overflow-hidden">
+              <img src="https://i.pravatar.cc/128?u=joao" alt="Autor" class="w-full h-full object-cover">
+            </div>
+            <div>
+              <p class="text-sm font-medium">Por João Mendes</p>
+              <p class="text-xs text-gray-300">03 Jun 2026 • 12 min</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 flex flex-col items-center">
+      <p class="text-xs uppercase tracking-widest mb-2">Role para explorar</p>
+      <i class="fa-solid fa-chevron-down animate-bounce text-2xl"></i>
+    </div>
+  </section>
+
+  <!-- CATEGORIES BAR -->
+  <div class="bg-white border-b py-4 sticky top-[118px] z-40">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex gap-8 overflow-x-auto pb-2 hide-scrollbar">
+        <a href="#" class="text-emerald-700 font-semibold border-b-2 border-emerald-700 pb-1 whitespace-nowrap">Destaque</a>
+        <a href="#" class="hover:text-emerald-700 transition whitespace-nowrap">Pastagens</a>
+        <a href="#" class="hover:text-emerald-700 transition whitespace-nowrap">ILPF</a>
+        <a href="#" class="hover:text-emerald-700 transition whitespace-nowrap">Recuperação de Solo</a>
+        <a href="#" class="hover:text-emerald-700 transition whitespace-nowrap">Emissões de Carbono</a>
+        <a href="#" class="hover:text-emerald-700 transition whitespace-nowrap">Inovação Rural</a>
+        <a href="#" class="hover:text-emerald-700 transition whitespace-nowrap">Mercado de Carne</a>
+      </div>
+    </div>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-6 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      
+      <!-- LEFT COLUMN -->
+      <div class="lg:col-span-8">
+        
+        <!-- ARTICLE TEASER -->
+        <div class="mb-16">
+          <div class="flex items-center gap-3 mb-6">
+            <span class="bg-amber-500 text-white text-xs px-3 py-1 rounded-full font-medium">EXCLUSIVO</span>
+            <span class="text-gray-500 text-sm">Manejo Sustentável</span>
+          </div>
+          
+          <h2 class="text-4xl font-bold magazine-font leading-tight mb-4">
+            Manejo Sustentável de Pastagens: Guia completo para produtores
+          </h2>
+          
+          <div class="prose prose-lg text-gray-600 mb-8">
+            <p>O manejo sustentável de pastagens é uma das principais estratégias para aumentar a produtividade da pecuária brasileira enquanto preserva o meio ambiente. Entenda os princípios do Pastoreio Voisin e como implementar na sua propriedade.</p>
+          </div>
+          
+          <div onclick="readArticle()" class="cursor-pointer group">
+            <div class="aspect-video bg-gray-200 rounded-3xl overflow-hidden mb-6">
+              <img src="https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?q=80&w=2070" 
+                   alt="Pastagem" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+            </div>
+          </div>
+          
+          <div class="flex justify-between items-center text-sm">
+            <div class="flex items-center gap-4">
+              <button onclick="likeArticle()" class="flex items-center gap-2 text-gray-500 hover:text-red-500 transition">
+                <i class="fa-solid fa-heart"></i>
+                <span>248</span>
+              </button>
+              <button class="flex items-center gap-2 text-gray-500 hover:text-emerald-600 transition">
+                <i class="fa-solid fa-share-nodes"></i>
+                <span>Compartilhar</span>
+              </button>
+            </div>
+            <a href="#" onclick="readArticle()" class="text-emerald-700 font-semibold flex items-center gap-2">
+              Continuar lendo <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- NEWS GRID -->
+        <h2 class="text-2xl font-semibold mb-8 flex items-center gap-3">
+          <span class="h-px flex-1 bg-gradient-to-r from-emerald-200 to-transparent"></span>
+          Últimas Notícias
+          <span class="h-px flex-1 bg-gradient-to-l from-emerald-200 to-transparent"></span>
+        </h2>
+        
+        <div class="grid md:grid-cols-2 gap-8" id="newsGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="lg:col-span-4 space-y-12">
+        
+        <!-- TRENDING -->
+        <div>
+          <h3 class="uppercase text-xs tracking-widest font-semibold text-gray-500 mb-6">Em Alta</h3>
+          <div class="space-y-8">
+            <div class="flex gap-5">
+              <div class="text-4xl font-bold text-gray-200 magazine-font">01</div>
+              <div>
+                <h4 class="font-medium leading-tight">ILPF: como o sistema triplo está revolucionando o Cerrado</h4>
+                <p class="text-xs text-gray-500 mt-2">2 dias atrás</p>
+              </div>
+            </div>
+            <div class="flex gap-5">
+              <div class="text-4xl font-bold text-gray-200 magazine-font">02</div>
+              <div>
+                <h4 class="font-medium leading-tight">Emissão de metano na pecuária pode cair até 40% com forragens de qualidade</h4>
+                <p class="text-xs text-gray-500 mt-2">4 dias atrás</p>
+              </div>
+            </div>
+            <div class="flex gap-5">
+              <div class="text-4xl font-bold text-gray-200 magazine-font">03</div>
+              <div>
+                <h4 class="font-medium leading-tight">Programa Nacional de Recuperação de Pastagens já recuperou 8 milhões de hectares</h4>
+                <p class="text-xs text-gray-500 mt-2">1 semana atrás</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEWSLETTER -->
+        <div class="bg-emerald-900 text-white rounded-3xl p-8">
+          <h3 class="text-2xl font-semibold magazine-font mb-3">Fique por dentro</h3>
+          <p class="text-emerald-100 mb-6">Receba as principais notícias do agro sustentável direto no seu e-mail.</p>
+          
+          <div class="space-y-3">
+            <input type="email" id="emailInput" 
+                   class="w-full bg-white/10 border border-white/30 rounded-2xl px-5 py-4 text-white placeholder:text-white/50 focus:outline-none"
+                   placeholder="seu@email.com">
+            <button onclick="subscribe()" 
+                    class="w-full bg-white text-emerald-900 font-semibold py-4 rounded-2xl hover:bg-emerald-100 transition">
+              Assinar Grátis
+            </button>
+          </div>
+          <p class="text-[10px] text-emerald-300 mt-4">Zero spam. Cancele quando quiser.</p>
+        </div>
+
+        <!-- PODCAST / VIDEO -->
+        <div class="bg-white border border-gray-100 rounded-3xl overflow-hidden">
+          <div class="aspect-video bg-gray-900 relative">
+            <img src="https://images.unsplash.com/photo-1478737270239-2f02b77fc618?q=80&w=2070" class="w-full h-full object-cover">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <button onclick="playVideo()" 
+                      class="w-16 h-16 bg-white/90 hover:bg-white rounded-full flex items-center justify-center text-emerald-700 text-3xl transition">
+                <i class="fa-solid fa-play ml-1"></i>
+              </button>
+            </div>
+          </div>
+          <div class="p-6">
+            <span class="text-xs bg-red-100 text-red-700 px-3 py-1 rounded-full">PODCAST</span>
+            <h4 class="font-semibold mt-3">Pastoreio Voisin na prática: entrevista com especialista</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MORE STORIES -->
+  <section class="bg-white py-16">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-3xl font-bold mb-10 text-center magazine-font">Mais Histórias</h2>
+      
+      <div class="grid md:grid-cols-3 gap-8" id="moreStories">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-emerald-950 text-white">
+    <div class="max-w-7xl mx-auto px-6 py-20">
+      <div class="grid md:grid-cols-5 gap-10">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-9 h-9 bg-emerald-600 rounded-2xl flex items-center justify-center text-white text-3xl font-bold">V</div>
+            <span class="text-3xl font-bold magazine-font">VERDE</span>
+          </div>
+          <p class="text-emerald-300 max-w-xs">O maior portal de jornalismo sobre agroecologia e pecuária sustentável do Brasil.</p>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold mb-5">Explorar</h4>
+          <ul class="space-y-3 text-emerald-300">
+            <li><a href="#" class="hover:text-white">Pecuária Sustentável</a></li>
+            <li><a href="#" class="hover:text-white">Recuperação de Solo</a></li>
+            <li><a href="#" class="hover:text-white">ILPF</a></li>
+            <li><a href="#" class="hover:text-white">Inovações</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold mb-5">Empresa</h4>
+          <ul class="space-y-3 text-emerald-300">
+            <li><a href="#" class="hover:text-white">Sobre nós</a></li>
+            <li><a href="#" class="hover:text-white">Equipe</a></li>
+            <li><a href="#" class="hover:text-white">Carreiras</a></li>
+            <li><a href="#" class="hover:text-white">Contato</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-semibold mb-5">Legal</h4>
+          <ul class="space-y-3 text-emerald-300">
+            <li><a href="#" class="hover:text-white">Privacidade</a></li>
+            <li><a href="#" class="hover:text-white">Termos de Uso</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-emerald-900 mt-16 pt-8 text-center text-xs text-emerald-500">
+        © 2026 Verde Agro Magazine • Todos os direitos reservados
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tailwind script already included via CDN
+    
+    function initTailwind() {
+      // Already configured via script tag
+    }
+    
+    // Sample articles
+    const articles = [
+      {
+        title: "Brachiaria e leguminosas: o poder da consorciação",
+        excerpt: "Como misturar gramíneas com leguminosas pode reduzir em até 70% o uso de nitrogênio sintético.",
+        image: "https://images.unsplash.com/photo-1587502537745-84b86dc0001e?q=80&w=2070",
+        time: "5h"
+      },
+      {
+        title: "Cerca elétrica: investimento que se paga em 6 meses",
+        excerpt: "Entenda por que a cerca elétrica é essencial para o sucesso do manejo rotacionado.",
+        image: "https://images.unsplash.com/photo-1600585154340-be6161a56a9c?q=80&w=2070",
+        time: "11h"
+      },
+      {
+        title: "O papel das pastagens no sequestro de carbono",
+        excerpt: "Pastagens bem manejadas podem armazenar mais carbono que florestas jovens.",
+        image: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?q=80&w=2070",
+        time: "2d"
+      }
+    ]
+    
+    // Populate news grid
+    function populateNews() {
+      const grid = document.getElementById('newsGrid')
+      grid.innerHTML = ''
+      
+      articles.forEach(article => {
+        const card = document.createElement('div')
+        card.className = 'card-hover bg-white rounded-3xl overflow-hidden border border-gray-100'
+        card.innerHTML = `
+          <div class="h-52 overflow-hidden">
+            <img src="${article.image}" class="w-full h-full object-cover hover:scale-110 transition duration-500">
+          </div>
+          <div class="p-6">
+            <p class="text-xs text-emerald-600">${article.time}</p>
+            <h3 class="font-semibold text-xl mt-2 leading-tight">${article.title}</h3>
+            <p class="text-gray-600 text-sm mt-4">${article.excerpt}</p>
+          </div>
+        `
+        grid.appendChild(card)
+      })
+    }
+    
+    // Populate more stories
+    function populateMoreStories() {
+      const container = document.getElementById('moreStories')
+      container.innerHTML = ''
+      
+      articles.forEach(article => {
+        const div = document.createElement('div')
+        div.className = 'group cursor-pointer'
+        div.innerHTML = `
+          <div class="aspect-video overflow-hidden rounded-3xl">
+            <img src="${article.image}" class="w-full h-full object-cover group-hover:scale-110 transition-all">
+          </div>
+          <h4 class="mt-5 font-medium">${article.title}</h4>
+        `
+        container.appendChild(div)
+      })
+    }
+    
+    // Functions
+    function readArticle() {
+      alert("📖 Abrindo matéria completa: Manejo Sustentável de Pastagens\n\n(Em produção - conteúdo completo viria aqui)")
+    }
+    
+    function likeArticle() {
+      alert("❤️ Obrigado pelo like!")
+    }
+    
+    function subscribe() {
+      const email = document.getElementById('emailInput').value
+      if (email) {
+        alert(`✅ Inscrição realizada com sucesso para ${email}!\nBem-vindo ao Verde.`)
+        document.getElementById('emailInput').value = ''
+      } else {
+        alert("Por favor, insira seu e-mail.")
+      }
+    }
+    
+    function playVideo() {
+      alert("🎙️ Iniciando podcast: 'Pastoreio Voisin na prática'")
+    }
+    
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark')
+      alert("🌗 Modo escuro ativado (simulação)")
+    }
+    
+    function toggleSearch() {
+      const term = prompt("Buscar no Verde:")
+      if (term) {
+        alert(`🔍 Buscando por: ${term}\n\n(Resultados simulados)`)
+      }
+    }
+    
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+      if (e.key === '/' && document.getElementById('searchInput')) {
+        e.preventDefault()
+        document.getElementById('searchInput').focus()
+      }
+    })
+    
+    // Initialize
+    window.onload = function() {
+      populateNews()
+      populateMoreStories()
+      
+      console.log('%c✅ Página inicial do VERDE Agro Magazine carregada com sucesso!', 'color: #10b981; font-family: monospace')
+    }
+  </script>
+</body>
+</html>
